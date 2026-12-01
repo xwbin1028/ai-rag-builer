@@ -4,7 +4,7 @@
 定义统一的节点接口规范，提供通用功能
 """
 import colorlog
-
+from typing import ClassVar
 from processor.import_processor.config import ImportConfig, get_config
 from processor.import_processor.exceptions import ImportProcessError
 
@@ -17,6 +17,7 @@ from processor.import_processor.exceptions import ImportProcessError
 from abc import ABC, abstractmethod
 from typing import TypeVar, Optional
 import logging
+import json
 
 T = TypeVar("T")  # 泛型状态类型
 

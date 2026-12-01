@@ -1,7 +1,6 @@
 from processor.import_processor.state import *
 from processor.import_processor.exceptions import *
 from processor.import_processor.base import *
-import json
 
 
 class NodeEntry(BaseNode):
