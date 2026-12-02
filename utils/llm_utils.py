@@ -21,7 +21,7 @@ def get_llm_client(model: str | None = None, json_mode: bool = False):
         temperature=lm_config.llm_temperature,
         base_url=lm_config.base_url,
         api_key=lm_config.api_key,
-        model_kwargs=model_kwargs,
+        # model_kwargs=model_kwargs,
     )
 
     _llm_client_cache[key] = client

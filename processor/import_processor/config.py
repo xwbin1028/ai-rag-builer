@@ -71,6 +71,9 @@ class ImportConfig:
     minio_bucket: str = field(
         default_factory=lambda: os.getenv("MINIO_BUCKET_NAME", "")
     )
+    minio_image_dir: str = field(
+        default_factory=lambda: os.getenv("MINIO_IMAGE_DIR", "")
+    )
     minio_secure: bool = False
 
     # ==================== 向量配置 ====================
