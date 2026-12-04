@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
     init_state = create_default_state(task_id="001",
                                       is_pdf_read_enabled=True,
-                                      import_file_path=r"D:\project_dir\ai-rag-builer\doc\hak180使用说明书.pdf")
+                                      import_file_path=r"D:\project_dir\ai-rag-builer\doc\华为显示器 B3-241H 用户指南-(SSN-24BZ,VGA,04,zh-cn).pdf")
     node_entry = NodeEntry()
 
     result = node_entry(init_state)

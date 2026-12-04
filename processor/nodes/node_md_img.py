@@ -3,7 +3,7 @@ import os
 import re
 import time
 from collections import deque
-from typing import Tuple, List, Dict, Deque
+from typing import Tuple, Dict, Deque
 from utils.llm_utils import get_llm_client
 from utils.minio_utils import *
 from processor.import_processor.state import *
@@ -185,13 +185,13 @@ class NodeMDImg(BaseNode):
         delete_list = [DeleteObject(obj) for obj in objects_to_delete]
 
         if delete_list:
-            errors = minio_client.remove_objects(minio_config.bucket_name, delete_list)
+            errors = minio_client.remove_objects(self.config.minio_bucket, delete_list)
             for error in errors:
                 self.logger.error(f"删除失败：{error}")
 
     def _upload_images_batch(self, minio_client: Minio, upload_dir: str, target_images: List[Tuple]) -> Dict[str, str]:
         urls = {}
-        for image_path, image_file, _ in target_images:
+        for image_file, image_path, _ in target_images:
             object_name = f"{upload_dir}/{image_file}"
             urls[image_file] = self._upload_to_minio(minio_client, image_path, object_name)
         return urls
@@ -239,10 +239,9 @@ class NodeMDImg(BaseNode):
         return new_md_file_name
 
 if __name__ == "__main__":
+    setup_logging(logging.INFO)
 
-    setup_logging()
-
-    md_path = r"D:\project_dir\ai-rag-builer\output\hak180使用说明书\hak180使用说明书.md"
+    md_path = r"D:\project_dir\ai-rag-builer\output\万用表RS-12的使用\万用表RS-12的使用.md"
     with open(md_path, "r", encoding="utf-8") as f:
         md_content = f.read()
 
@@ -250,9 +249,6 @@ if __name__ == "__main__":
         "md_path": md_path,
         "md_content": md_content
     }
-
     node_md_img = NodeMDImg()
     result = node_md_img(init_state)
-
-    logging.getLogger().info(json.dumps(result, ensure_ascii=False, indent=4))
-
+    print(json.dumps(result, ensure_ascii=False, indent=4))

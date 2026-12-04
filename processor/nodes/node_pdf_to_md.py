@@ -236,7 +236,7 @@ if __name__ == "__main__":
     init_state = create_default_state(
         task_id="001",
         file_dir=r"D:\project_dir\ai-rag-builer\output",
-        pdf_path=r"D:\project_dir\ai-rag-builer\doc\hak180使用说明书.pdf",
+        pdf_path=r"D:\project_dir\ai-rag-builer\doc\万用表RS-12的使用.pdf",
     )
 
     result = NodePDFToMD()(init_state)
