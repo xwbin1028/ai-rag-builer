@@ -1,19 +1,44 @@
 """
 导入流程自定义异常类
 
-统一错误处理，提供更清晰的错误信息
+统一错误处理，提供更清晰的错误信息；
+同时在异常实例化时统一记录日志，业务代码只需 raise 即可。
 """
+import logging
 from pathlib import Path
 
+logger = logging.getLogger(__name__)
 
 
 class ImportProcessError(Exception):
-    """导入流程基础异常"""
+    """导入流程基础异常。
+
+    所有子类在实例化时会自动记录一条 error 级日志（含 node_name、异常信息、
+    cause 的 traceback），业务代码无需重复写 logger.error(...)。
+    """
 
     def __init__(self, message: str, node_name: str = "", cause: Exception = None):
         self.node_name = node_name
         self.cause = cause
         super().__init__(message)
+        self._log()
+
+    def _log(self) -> None:
+        """统一记录异常日志。
+
+        - 仅首次实例化时记录，避免同一异常被反复抛出导致日志重复。
+        - cause 为异常实例时附带 traceback。
+        """
+        if getattr(self, "_logged", False):
+            return
+        self._logged = True
+
+        # 带上异常类型名，便于日志检索
+        template = "[%s] %s"
+        if isinstance(self.cause, BaseException):
+            logger.error(template, type(self).__name__, self, exc_info=self.cause)
+        else:
+            logger.error(template, type(self).__name__, self)
 
     def __str__(self):
         parts = []
