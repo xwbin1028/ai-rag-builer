@@ -1,4 +1,3 @@
-import os
 from pymilvus import MilvusClient, AnnSearchRequest, WeightedRanker
 
 from config.milvus_config import milvus_config
