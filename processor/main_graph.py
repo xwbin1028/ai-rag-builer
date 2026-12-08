@@ -106,12 +106,22 @@ if __name__ == "__main__":
     # 启用日志
     setup_logging()
 
-    # 定义初始状态
-    init_state = create_default_state(is_pdf_read_enabled=True,
-                                      import_file_path=r"D:\project_dir\ai-rag-builer\doc\hak180使用说明书.pdf")
+    import_file_path_list = [
+        r"D:\project_dir\ai-rag-builer\doc\华为擎云 W515y 用户指南-(PGUY,KOS&UOS_01,zh-cn).pdf",
+        r"D:\project_dir\ai-rag-builer\doc\华为擎云 W585y 用户指南-(PGUY,KOS&UOS_01,zh-cn).pdf",
+        r"D:\project_dir\ai-rag-builer\doc\华为擎云W515X 用户指南-(PGUX,KOS&UOS_02,zh-cn).pdf",
+        r"D:\project_dir\ai-rag-builer\doc\华为显示器 B3-243H 用户指南-(SSNB-24BZ,01,zh-cn).pdf",
+        r"D:\project_dir\ai-rag-builer\doc\万用表RS-12的使用.pdf",
+    ]
 
-    workflow = RAGImportWorkFlow()
-    final_state = workflow.run(init_state, stream=False)
+    for import_file_path in import_file_path_list:
+        init_state = create_default_state(
+            is_pdf_read_enabled=True,
+            import_file_path=import_file_path,   # 直接传路径字符串
+        )
+
+        workflow = RAGImportWorkFlow()
+        final_state = workflow.run(init_state, stream=False)
 
     # 打印编译后的图结构
-    workflow.graph.get_graph().print_ascii()
+    # workflow.graph.get_graph().print_ascii()

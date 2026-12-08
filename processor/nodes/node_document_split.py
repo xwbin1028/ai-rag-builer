@@ -94,7 +94,6 @@ class NodeDocumentSplit(BaseNode):
                         }
                     )
 
-                # 没有标题并且标题行内容为空格
                 if not current_title and len(current_title_lines) > 0:
                     current_title = line
                     current_title_lines.append(line)

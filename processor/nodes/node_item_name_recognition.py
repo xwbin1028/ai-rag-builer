@@ -226,7 +226,7 @@ class NodeItemNameRecognition(BaseNode):
             )
 
             collection_name = milvus_config.item_name_collection
-            if not milvus_client.has_partition(collection_name):
+            if not milvus_client.has_collection(collection_name=collection_name):
                 logger.info(
                     "[%s] collection 不存在，创建 collection：%s",
                     self.name,

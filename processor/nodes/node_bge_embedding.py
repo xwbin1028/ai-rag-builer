@@ -71,7 +71,7 @@ class NodeBGEEmbedding(BaseNode):
         output_data = []
 
         for index in range(0, len(chunks), batch_size):
-            five_texts = chunks[index, index + batch_size]
+            five_texts = chunks[index: index + batch_size]
             five_ready_texts = []
 
             for doc in five_texts:
