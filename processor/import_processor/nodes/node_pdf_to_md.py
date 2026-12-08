@@ -1,9 +1,9 @@
 import time
 import zipfile
-
+from typing import ClassVar
 from processor.import_processor.state import *
-from processor.import_processor.exceptions import *
-from processor.import_processor.base import *
+from processor.exceptions import *
+from processor.base import *
 from config.mineru_config import mineru_config
 import requests
 import shutil
@@ -235,8 +235,8 @@ if __name__ == "__main__":
 
     init_state = create_default_state(
         task_id="001",
-        file_dir=r"D:\project_dir\ai-rag-builer\output",
-        pdf_path=r"D:\project_dir\ai-rag-builer\doc\万用表RS-12的使用.pdf",
+        file_dir=r"/output",
+        pdf_path=r"/doc/万用表RS-12的使用.pdf",
     )
 
     result = NodePDFToMD()(init_state)

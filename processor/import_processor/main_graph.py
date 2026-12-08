@@ -1,15 +1,15 @@
 from langgraph.constants import END
 from langgraph.graph import StateGraph
 
-from processor.import_processor.base import setup_logging
+from processor.base import setup_logging
 from processor.import_processor.state import ImportGraphState, create_default_state
-from processor.nodes.node_bge_embedding import NodeBGEEmbedding
-from processor.nodes.node_document_split import NodeDocumentSplit
-from processor.nodes.node_entry import NodeEntry
-from processor.nodes.node_import_milvus import NodeImportMilvus
-from processor.nodes.node_item_name_recognition import NodeItemNameRecognition
-from processor.nodes.node_md_img import NodeMDImg
-from processor.nodes.node_pdf_to_md import NodePDFToMD
+from processor.import_processor.nodes.node_bge_embedding import NodeBGEEmbedding
+from processor.import_processor.nodes.node_document_split import NodeDocumentSplit
+from processor.import_processor.nodes.node_entry import NodeEntry
+from processor.import_processor.nodes.node_import_milvus import NodeImportMilvus
+from processor.import_processor.nodes.node_item_name_recognition import NodeItemNameRecognition
+from processor.import_processor.nodes.node_md_img import NodeMDImg
+from processor.import_processor.nodes.node_pdf_to_md import NodePDFToMD
 
 
 class RAGImportWorkFlow:

@@ -7,8 +7,8 @@ from typing import Tuple, Dict, Deque
 from utils.llm_utils import get_llm_client
 from utils.minio_utils import *
 from processor.import_processor.state import *
-from processor.import_processor.exceptions import *
-from processor.import_processor.base import *
+from processor.exceptions import *
+from processor.base import *
 from minio.deleteobjects import DeleteObject
 
 class NodeMDImg(BaseNode):
@@ -241,7 +241,7 @@ class NodeMDImg(BaseNode):
 if __name__ == "__main__":
     setup_logging(logging.INFO)
 
-    md_path = r"D:\project_dir\ai-rag-builer\output\万用表RS-12的使用\万用表RS-12的使用.md"
+    md_path = r"/output/万用表RS-12的使用/万用表RS-12的使用.md"
     with open(md_path, "r", encoding="utf-8") as f:
         md_content = f.read()
 

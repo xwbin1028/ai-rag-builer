@@ -1,11 +1,10 @@
+import json
 import re
 from typing import Any
-
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 from processor.import_processor.state import *
-from processor.import_processor.exceptions import *
-from processor.import_processor.base import *
+from processor.exceptions import *
+from processor.base import *
 
 
 class NodeDocumentSplit(BaseNode):
@@ -184,21 +183,3 @@ def backup_chunks_json(chunks, md_path_obj: Path):
     chunks_json_obj: Path = md_path_obj.parent / "chunks.json"
     chunks_json_obj.write_text(data=json.dumps(chunks, indent=4, ensure_ascii=False), encoding="utf-8")
 
-
-if __name__ == "__main__":
-    setup_logging()
-
-    md_path = r"D:\project_dir\ai-rag-builer\output\万用表RS-12的使用\万用表RS-12的使用_new.md"
-    with open(md_path, "r", encoding="utf-8") as f:
-        md_content = f.read()
-
-    init_state = {
-        "md_path": md_path,
-        "md_content": md_content,
-        "file_title": "万用表RS-12的使用_new.md"
-    }
-    # 执行文档切分节点
-    node_document_split = NodeDocumentSplit()
-    result = node_document_split(init_state)
-
-    logging.getLogger().info(json.dumps(result, ensure_ascii=False, indent=4))

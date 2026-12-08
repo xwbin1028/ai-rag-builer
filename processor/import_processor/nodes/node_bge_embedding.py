@@ -1,8 +1,8 @@
 import logging
 
-from processor.import_processor.base import BaseNode
+from processor.base import BaseNode
 from processor.import_processor.state import ImportGraphState
-from processor.import_processor.exceptions import StateFieldError
+from processor.exceptions import StateFieldError
 from utils.embedding_utils import generate_embeddings
 logger = logging.getLogger(__name__)
 

@@ -1,11 +1,9 @@
 import logging
-
 from pymilvus import DataType
-
 from config.milvus_config import milvus_config
-from processor.import_processor.base import BaseNode
+from processor.base import BaseNode
 from processor.import_processor.state import ImportGraphState
-from processor.import_processor.exceptions import StateFieldError, MilvusError
+from processor.exceptions import StateFieldError, MilvusError
 from utils.milvus_utils import get_milvus_client, escape_milvus_string
 
 logger = logging.getLogger(__name__)
